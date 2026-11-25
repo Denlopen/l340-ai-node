@@ -1,0 +1,22 @@
+[Unit]
+Description=llama.cpp server - Qwen3.5-4B IQ4_XS on GTX 1050 (CUDA 12, 64K ctx for Hermes)
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=simple
+# 22 of 32 layers on GPU (~2.7 GB VRAM incl. desktop), KV cache in RAM (q8_0), thinking off (faster, no loops)
+ExecStart=%h/llama.cpp/build/bin/llama-server \
+  --model %h/models/Qwen3.5-4B-IQ4_XS.gguf --alias qwen3.5-4b \
+  --host 0.0.0.0 --port 46150 \
+  -t 4 -tb 8 -np 1 --jinja \
+  -c 65536 -ngl 22 -ub 256 -nkvo -fa on -ctk q8_0 -ctv q8_0 \
+  --chat-template-kwargs '{"enable_thinking":false}'
+Restart=on-failure
+RestartSec=10
+Nice=5
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,12 @@
+# never commit toolchains, builds, models or secrets
+cuda12/*/
+llama.cpp/
+build/
+*.gguf
+*.so
+*.so.*
+*.tar.xz
+*.log
+.env
+*.jsonl
+__pycache__/
