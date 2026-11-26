@@ -113,6 +113,12 @@ connection > SSH), so both agents show up in one window.
 - `bench/uvtest.sh` is a CPU undervolt stability test. It uses deterministic llama.cpp output to
   catch silent calculation errors, not just crashes.
 
+## Scheduled jobs
+
+- [`cron-jobs/kl-events/`](cron-jobs/kl-events/): daily Telegram digest of AI/tech events in
+  Kuala Lumpur, built as a script plus the local 4B model (the script does the searching and
+  checking; the model only handles one small decision at a time).
+
 ## Lessons learned
 
 - **Pick the backend by compute capability, not GPU age.** Check it with
@@ -128,6 +134,8 @@ connection > SSH), so both agents show up in one window.
 - **Never automate sudo over SSH.** `pam_faillock` locks the account after 3 failed attempts,
   including empty ones from a non-interactive session.
 - **Fish as a login shell breaks POSIX one-liners over SSH.** Send scripts with `ssh host bash -s`.
+- **Don't give a 4B model a long agent loop.** As a multi-step cron agent it looped on web searches
+  and saved nothing. Move the steps into a script and ask the model one narrow question per call.
 
 ## Licenses
 
